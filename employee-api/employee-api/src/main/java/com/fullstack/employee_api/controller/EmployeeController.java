@@ -3,9 +3,7 @@ package com.fullstack.employee_api.controller;
 import com.fullstack.employee_api.pojo.Employee;
 import com.fullstack.employee_api.service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,4 +35,11 @@ public class EmployeeController {
     public Employee getEmployeeById(@PathVariable int id){
         return employeeService.getEmployeeById(id);
     }
+
+    @PostMapping("/employee")
+    public Employee addEmployee(@RequestBody Employee e){
+        return employeeService.addEmployee(e);
+    }
+
+
 }

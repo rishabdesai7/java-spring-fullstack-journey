@@ -31,4 +31,8 @@ public class EmployeeService {
         Optional<Employee> res =  employees.stream().filter(e->e.getId() == id).findFirst();
         return res.orElse(null);
     }
+    public Employee addEmployee(Employee e){
+        employees.add(e);
+        return e;
+    }
 }
