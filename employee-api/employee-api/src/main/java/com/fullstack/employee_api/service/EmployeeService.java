@@ -35,4 +35,18 @@ public class EmployeeService {
         employees.add(e);
         return e;
     }
+    public Employee updateEmployee(int id, Employee e){
+        for (int i = 0; i < employees.size(); i++) {
+            if (employees.get(i).getId() == id) {
+                e.setId(id);
+                employees.set(i, e);
+                return e;
+            }
+        }
+        return null;
+    }
+
+    public String deleteEmployee(int id){
+        return  employees.removeIf(e->e.getId() == id) ? "Deleted" : "Not found";
+    }
 }

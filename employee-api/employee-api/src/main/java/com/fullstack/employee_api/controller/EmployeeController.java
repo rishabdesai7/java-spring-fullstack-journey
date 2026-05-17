@@ -41,5 +41,9 @@ public class EmployeeController {
         return employeeService.addEmployee(e);
     }
 
+    @PutMapping("/employee/{id}")
+    public Employee updateEmployee(@PathVariable int id, @RequestBody Employee e){return employeeService.updateEmployee(id,e);}
 
+    @DeleteMapping("/employee/{id}")
+    public String deleteEmployee(@PathVariable int id){return employeeService.deleteEmployee(id);}
 }
