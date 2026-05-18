@@ -1,10 +1,21 @@
 package com.fullstack.employee_api.pojo;
 
+import jakarta.persistence.*;
+
+@Table(name="employees")
+@Entity
 public class Employee {
-    private int id;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
     private String name;
     private String department;
     private double salary;
+
+    public Employee() {
+
+    }
 
     @Override
     public String toString() {
@@ -16,7 +27,7 @@ public class Employee {
                 '}';
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
@@ -32,14 +43,14 @@ public class Employee {
         return salary;
     }
 
-    public Employee(int id, String name, String department, double salary) {
+    public Employee(Integer id, String name, String department, double salary) {
         this.id = id;
         this.name = name;
         this.department = department;
         this.salary = salary;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
