@@ -1,6 +1,8 @@
 package com.fullstack.employee_api.pojo;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 @Table(name="employees")
 @Entity
@@ -9,8 +11,19 @@ public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @NotBlank(
+            message = "Name cannot be blank"
+    )
     private String name;
+
+    @NotBlank(
+    )
     private String department;
+
+    @Positive(
+            message = "Salary must not be negative"
+    )
     private double salary;
 
     public Employee() {
@@ -43,8 +56,8 @@ public class Employee {
         return salary;
     }
 
-    public Employee(Integer id, String name, String department, double salary) {
-        this.id = id;
+    public Employee( String name, String department, double salary) {
+        this.id = null;
         this.name = name;
         this.department = department;
         this.salary = salary;
